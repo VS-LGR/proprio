@@ -32,12 +32,78 @@
   }
 
   var form = document.querySelector("#contato");
-  if (!form) return;
-
   var status = document.querySelector("#form-status");
   var ready = document.querySelector("#mensagem-pronta");
   var messageBox = document.querySelector("#mensagem");
   var copyBtn = document.querySelector("#copiar");
+
+  var exitRoot = document.querySelector("#exit-card");
+  var exitShown = false;
+  var exitArmed = false;
+  var lastFocus = null;
+
+  function markExitDone() {
+    try {
+      sessionStorage.setItem("proprio-exit", "1");
+    } catch (err) {}
+  }
+
+  function exitAlreadyDone() {
+    try {
+      return sessionStorage.getItem("proprio-exit") === "1";
+    } catch (err) {
+      return exitShown;
+    }
+  }
+
+  function closeExit() {
+    if (!exitRoot || exitRoot.hidden) return;
+    exitRoot.hidden = true;
+    document.body.style.overflow = "";
+    markExitDone();
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  function openExit() {
+    if (!exitRoot || exitShown || exitAlreadyDone()) return;
+    exitShown = true;
+    lastFocus = document.activeElement;
+    exitRoot.hidden = false;
+    document.body.style.overflow = "hidden";
+    var closeBtn = exitRoot.querySelector(".exit-close");
+    if (closeBtn) closeBtn.focus();
+  }
+
+  window.setTimeout(function () {
+    exitArmed = true;
+  }, 6000);
+
+  document.addEventListener("mouseout", function (event) {
+    if (!exitArmed || event.relatedTarget || event.clientY > 8) return;
+    openExit();
+  });
+
+  if (history.pushState && !exitAlreadyDone()) {
+    history.pushState({ proprioHold: true }, "", location.href);
+    window.addEventListener("popstate", function () {
+      if (exitAlreadyDone() || exitShown) return;
+      history.pushState({ proprioHold: true }, "", location.href);
+      openExit();
+    });
+  }
+
+  if (exitRoot) {
+    exitRoot.addEventListener("click", function (event) {
+      var close = event.target.closest("[data-close]");
+      if (!close) return;
+      closeExit();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") closeExit();
+    });
+  }
+
+  if (!form) return;
 
   function whatsappDigits() {
     var raw = window.PROPRIO && window.PROPRIO.whatsapp ? window.PROPRIO.whatsapp : "";
@@ -62,6 +128,7 @@
     var digits = whatsappDigits();
     var submit = form.querySelector("[type='submit']");
     if (submit) submit.disabled = true;
+    markExitDone();
 
     if (digits.length >= 12) {
       var url = "https://wa.me/" + digits + "?text=" + encodeURIComponent(message);

@@ -470,6 +470,74 @@ textarea:user-invalid {
   display: none;
 }
 
+.exit {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: end center;
+  padding: 1rem 1rem 5.5rem;
+}
+
+.exit[hidden] {
+  display: none;
+}
+
+.exit-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(26, 29, 35, 0.46);
+}
+
+.exit-panel {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 32rem);
+  background: var(--paper);
+  border-top: 3px solid var(--ox);
+  padding: 1.35rem 1.25rem 1.4rem;
+  box-shadow: 0 18px 40px rgba(26, 29, 35, 0.18);
+}
+
+.exit-close {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: 600 0.88rem/1 var(--sans);
+  cursor: pointer;
+}
+
+.exit-panel .label {
+  margin-bottom: 0.55rem;
+  padding-right: 4rem;
+}
+
+.exit-panel h2 {
+  max-width: 18ch;
+  margin: 0;
+  font-size: clamp(1.55rem, 4.2vw, 2.05rem);
+}
+
+.exit-panel #exit-ask {
+  margin: 0.85rem 0 0;
+  font-weight: 500;
+  font-size: 1.08rem;
+}
+
+.exit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.2rem;
+}
+
+.exit-actions .button {
+  min-width: 10rem;
+}
+
 section[id],
 #contato {
   scroll-margin-top: 5.25rem;
@@ -481,7 +549,8 @@ section[id],
   }
 
   .hero-actions .button,
-  .form .button {
+  .form .button,
+  .exit-actions .button {
     width: 100%;
   }
 
@@ -502,6 +571,11 @@ section[id],
 }
 
 @media (min-width: 760px) {
+  .exit {
+    place-items: center;
+    padding: 1.5rem;
+  }
+
   .wrap {
     width: min(100% - 2.5rem, var(--wrap));
   }

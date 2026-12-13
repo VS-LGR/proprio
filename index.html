@@ -212,6 +212,19 @@
     </div>
   </footer>
   <a class="button dock is-hidden" href="#contato">Reservar vaga</a>
+  <div class="exit" id="exit-card" hidden>
+    <div class="exit-overlay" data-close></div>
+    <div class="exit-panel" role="dialog" aria-modal="true" aria-labelledby="exit-title" aria-describedby="exit-ask">
+      <button class="exit-close" type="button" data-close aria-label="Fechar">Fechar</button>
+      <p class="label">Ainda dá tempo</p>
+      <h2 id="exit-title">O Excel não dá conta mais, melhore a qualidade do seu serviço!</h2>
+      <p id="exit-ask">Tem certeza que vai deixar a oportunidade passar?</p>
+      <div class="exit-actions">
+        <a class="button" href="#contato" data-close>Reservar vaga</a>
+        <button class="button button-ghost" type="button" data-close>Agora não</button>
+      </div>
+    </div>
+  </div>
   <script src="config.js"></script>
   <script src="main.js"></script>
 </body>
