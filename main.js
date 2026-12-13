@@ -70,8 +70,8 @@
     lastFocus = document.activeElement;
     exitRoot.hidden = false;
     document.body.style.overflow = "hidden";
-    var closeBtn = exitRoot.querySelector(".exit-close");
-    if (closeBtn) closeBtn.focus();
+    var stayBtn = exitRoot.querySelector("#exit-stay");
+    if (stayBtn && stayBtn.focus) stayBtn.focus();
   }
 
   window.setTimeout(function () {

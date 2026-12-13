@@ -234,13 +234,28 @@
   <div class="exit" id="exit-card" hidden>
     <div class="exit-overlay" data-close></div>
     <div class="exit-panel" role="dialog" aria-modal="true" aria-labelledby="exit-title" aria-describedby="exit-ask">
-      <button class="exit-close" type="button" data-close aria-label="Fechar">Fechar</button>
-      <p class="label">Ainda dá tempo</p>
-      <h2 id="exit-title">O Excel não dá conta mais, melhore a qualidade do seu serviço!</h2>
-      <p id="exit-ask">Tem certeza que vai deixar a oportunidade passar?</p>
-      <div class="exit-actions">
-        <a class="button" href="#contato" data-close>Reservar vaga</a>
-        <button class="button button-ghost" type="button" data-close>Agora não</button>
+      <button class="exit-close" type="button" data-close aria-label="Fechar">×</button>
+      <div class="exit-split">
+        <div class="exit-copy">
+          <p class="label">Antes de sair</p>
+          <h2 id="exit-title">
+            <span class="h-sans">O Excel não dá conta mais.</span>
+            <span class="h-serif">Melhore a qualidade do seu serviço.</span>
+          </h2>
+          <p id="exit-ask">Tem certeza que vai deixar a oportunidade passar?</p>
+        </div>
+        <div class="exit-cta">
+          <p class="hero-proof__kicker">Sistema seu</p>
+          <ul>
+            <li>Sem mensalidade</li>
+            <li>O sistema fica com você</li>
+            <li>Agenda 2027 · poucas vagas</li>
+          </ul>
+          <div class="exit-actions">
+            <a class="button" id="exit-stay" href="#contato" data-close>Reservar vaga</a>
+            <button class="button button-ghost" type="button" data-close>Agora não</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
