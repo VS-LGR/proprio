@@ -1,0 +1,6 @@
+.vercel
+.DS_Store
+Thumbs.db
+_preview/
+_thumb-wpp.png
+*.log
