@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 Disallow: /card.html
 Disallow: /card
+Disallow: /visitas
+Disallow: /api/
